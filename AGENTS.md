@@ -42,3 +42,13 @@ This repo uses spec-kit for specification-driven development:
 - Next.js App Router: `src/app/` is the entry point, use Server Components by default, mark client components with `"use client"`
 - `next-env.d.ts` is auto-generated — do not edit
 - `.next/` and `out/` are build artifacts — do not commit
+
+## Blog architecture
+
+- `src/server/` — server-side logic (posts.ts, tags.ts, metadata.ts, rss.ts)
+- `src/components/` — shared React components (post-card, tag-list, theme-toggle, site-header/footer)
+- `src/content/posts/` — Markdown posts with YAML frontmatter (title, date, summary, coverImage, tags)
+- Dark mode: ThemeProvider context + localStorage persistence, toggle in header
+- RSS: `/rss.xml` Route Handler using `rss` package
+- SEO: OG images, JSON-LD structured data, sitemap.xml, robots.txt
+- Styling: Tailwind CSS 4 with `@tailwindcss/typography` for prose content
